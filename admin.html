@@ -107,6 +107,94 @@
     margin-top:0; line-height:1;
   }
 
+  .works-list{ list-style:none; display:flex; flex-direction:column; gap:10px; }
+  .work-row{
+    display:flex; align-items:center; gap:14px;
+    background:#17130f; border:1px solid var(--line); border-radius:4px; padding:10px 12px;
+    transition:box-shadow .2s ease, border-color .2s ease, transform .15s ease;
+  }
+  .work-row.dragging{
+    border-color:var(--ember-light); box-shadow:0 14px 30px -10px rgba(0,0,0,0.7);
+    transform:scale(1.02); position:relative; z-index:2; opacity:.95;
+  }
+  .work-row.saving{ opacity:.6; }
+  .drag{
+    flex:0 0 auto; width:32px; height:44px; display:flex; align-items:center; justify-content:center;
+    color:var(--muted); font-size:1.2rem; cursor:grab; touch-action:none; user-select:none; border-radius:3px;
+  }
+  .drag:active{ cursor:grabbing; }
+  .work-row .thumb{
+    flex:0 0 auto; width:64px; height:48px; object-fit:cover; border-radius:3px; background:#0f0c09; display:block;
+  }
+  .work-row .info{ flex:1 1 auto; min-width:0; }
+  .work-row .info b{
+    display:block; font-family:'Oswald', sans-serif; font-weight:500; text-transform:uppercase; letter-spacing:0.03em;
+    color:var(--cream); white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
+  }
+  .work-row .info small{ color:var(--muted); font-size:0.8rem; }
+  .work-row .actions{ display:flex; gap:8px; flex:0 0 auto; }
+  button.mini{ margin-top:0; padding:10px 14px; font-size:0.72rem; }
+  button.danger{ background:transparent; color:#e08a8a; border:1px solid rgba(200,70,70,0.45); }
+  button.danger:hover{ background:rgba(200,70,70,0.15); color:#f0a0a0; }
+  .works-empty{ color:var(--muted); font-style:italic; padding:10px 0; }
+  .sk-row{ height:70px; border-radius:4px; }
+  @media (hover:hover) and (pointer:fine){
+    .drag:hover{ color:var(--ember-light); background:rgba(243,234,217,0.05); }
+    .work-row:hover{ border-color:#4a3f34; }
+  }
+  @media (max-width:640px){
+    .work-row{ flex-wrap:wrap; gap:10px; }
+    .work-row .info{ flex-basis:calc(100% - 130px); }
+    .work-row .actions{ width:100%; }
+    .work-row .actions button{ flex:1; }
+  }
+
+  .modal{
+    position:fixed; inset:0; z-index:100; display:none; align-items:flex-start; justify-content:center;
+    background:rgba(10,8,6,0.8); padding:6vh 16px; overflow-y:auto;
+    opacity:0; transition:opacity .2s ease;
+  }
+  .modal.open{ display:flex; }
+  .modal.show{ opacity:1; }
+  .modal .card{ width:100%; max-width:560px; transform:translateY(12px); transition:transform .25s ease; }
+  .modal.show .card{ transform:translateY(0); }
+  .modal .card.small{ max-width:420px; }
+  .modal-actions{ display:flex; gap:12px; flex-wrap:wrap; margin-top:28px; align-items:stretch; }
+  .modal-actions button{ flex:1; margin-top:0; }
+  body.tt-modal-open{ overflow:hidden; }
+  .hint{ color:var(--muted); font-size:0.82rem; margin:-2px 0 12px; }
+  .photo-grid{ display:grid; grid-template-columns:repeat(auto-fill, minmax(110px, 1fr)); gap:10px; }
+  .photo{
+    position:relative; aspect-ratio:4/3; border-radius:3px; overflow:hidden; cursor:pointer;
+    border:2px solid transparent; background:#0f0c09;
+    transition:border-color .2s ease, transform .2s ease;
+  }
+  .photo img{ width:100%; height:100%; object-fit:cover; display:block; }
+  .photo.cover{ border-color:var(--ember-light); }
+  .photo .badge{
+    position:absolute; left:6px; bottom:6px; background:var(--ember); color:#1a1006;
+    font-family:'Oswald', sans-serif; font-size:0.62rem; letter-spacing:0.08em; text-transform:uppercase;
+    padding:2px 7px; border-radius:2px; font-weight:600;
+  }
+  .photo .new{
+    position:absolute; left:6px; top:6px; background:rgba(23,19,15,0.85); color:var(--cream);
+    font-family:'Oswald', sans-serif; font-size:0.6rem; letter-spacing:0.08em; text-transform:uppercase;
+    padding:2px 6px; border-radius:2px;
+  }
+  .photo .remove{
+    position:absolute; top:6px; right:6px; margin:0; width:28px; height:28px; padding:0;
+    border-radius:50%; font-size:0.8rem; line-height:1;
+    background:rgba(23,19,15,0.85); color:var(--cream); border:1px solid var(--line);
+  }
+  .photo .remove:hover{ background:rgba(200,70,70,0.9); }
+  @media (hover:hover) and (pointer:fine){
+    .photo:hover{ border-color:var(--muted); }
+    .photo.cover:hover{ border-color:var(--ember-light); }
+  }
+  @media (max-width:640px){
+    .modal .card{ padding:28px 22px; }
+  }
+
   .card + .card{ margin-top:28px; }
 </style>
 </head>
@@ -196,9 +284,58 @@
       </form>
     </div>
 
+    <div class="card reveal">
+      <h2>Tööd lehel</h2>
+      <p class="sub">Lohista <b>⠿</b> abil järjekorda. Esimene töö on lehel kõige ees.</p>
+      <ul class="works-list" id="works-list">
+        <li><span class="skeleton sk-row"></span></li>
+        <li><span class="skeleton sk-row"></span></li>
+        <li><span class="skeleton sk-row"></span></li>
+      </ul>
+      <div class="msg" id="works-msg"></div>
+    </div>
+
     <a href="tehtud-tood.html" class="back">← Vaata tehtud töid</a>
   </div>
 
+</div>
+
+<div class="modal" id="edit-modal" role="dialog" aria-modal="true" aria-labelledby="edit-heading">
+  <div class="card">
+    <h2 id="edit-heading">Muuda tööd</h2>
+    <form id="edit-form">
+      <label for="edit-title">Pealkiri</label>
+      <input type="text" id="edit-title" required>
+
+      <label for="edit-description">Kirjeldus</label>
+      <textarea id="edit-description"></textarea>
+
+      <label>Pildid</label>
+      <p class="hint">Vajuta pildile, et teha see kaanepildiks. ✕ eemaldab pildi.</p>
+      <div class="photo-grid" id="edit-photos"></div>
+
+      <label for="edit-add">Lisa pilte</label>
+      <input type="file" id="edit-add" accept="image/*" multiple>
+
+      <div class="modal-actions">
+        <button type="submit" id="edit-save">Salvesta</button>
+        <button type="button" class="ghost" id="edit-cancel">Tühista</button>
+      </div>
+      <div class="msg" id="edit-msg"></div>
+    </form>
+  </div>
+</div>
+
+<div class="modal" id="confirm-modal" role="dialog" aria-modal="true" aria-labelledby="confirm-heading">
+  <div class="card small">
+    <h2 id="confirm-heading">Kustuta töö?</h2>
+    <p class="sub" id="confirm-text"></p>
+    <div class="modal-actions">
+      <button type="button" class="danger" id="confirm-yes">Kustuta</button>
+      <button type="button" class="ghost" id="confirm-no">Tühista</button>
+    </div>
+    <div class="msg" id="confirm-msg"></div>
+  </div>
 </div>
 
 <script>
@@ -237,6 +374,7 @@
     dashboardView.classList.add('show');
     userEmailEl.textContent = session.user.email;
     loadStats();
+    loadAdminWorks();
     if(window.TT) window.TT.observeReveals(dashboardView);
   }
 
@@ -450,13 +588,18 @@
         imageUrls.push(publicUrlData.publicUrl);
       }
 
-      const { error: insertError } = await client
-        .from('works')
-        .insert([{ title, description, image_url: imageUrls[0], image_urls: imageUrls }]);
+      const row = { title, description, image_url: imageUrls[0], image_urls: imageUrls };
+      if(hasSortOrder){
+        const orders = adminWorks.map(w => w.sort_order).filter(n => typeof n === 'number');
+        row.sort_order = orders.length ? Math.min(...orders) - 1 : 1;
+      }
+
+      const { error: insertError } = await client.from('works').insert([row]);
       if(insertError) throw insertError;
 
       showMsg(workMsg, 'Töö lisatud! Vaata "Tehtud tööd" lehelt.', 'ok');
       workForm.reset();
+      loadAdminWorks();
     } catch(err){
       console.error(err);
       showMsg(workMsg, 'Midagi läks valesti: ' + err.message, 'err');
@@ -465,6 +608,368 @@
       submitBtn.textContent = 'Lisa töö';
     }
   });
+
+  const PERM_MSG = 'Muutmiseks puuduvad õigused. Käivita Supabase\'i SQL Editoris fail supabase-works-edit.sql.';
+  const worksList = document.getElementById('works-list');
+  const worksMsg = document.getElementById('works-msg');
+  let adminWorks = [];
+  let hasSortOrder = false;
+
+  function esc(str){
+    const div = document.createElement('div');
+    div.textContent = str || '';
+    return div.innerHTML;
+  }
+
+  function imagesOf(work){
+    if(Array.isArray(work.image_urls) && work.image_urls.length > 0) return work.image_urls.slice();
+    return work.image_url ? [work.image_url] : [];
+  }
+
+  function storagePath(url){
+    const marker = '/object/public/works-images/';
+    const i = url.indexOf(marker);
+    return i === -1 ? null : decodeURIComponent(url.slice(i + marker.length).split('?')[0]);
+  }
+
+  async function removeFiles(urls){
+    const paths = urls.map(storagePath).filter(Boolean);
+    if(paths.length === 0) return;
+    const { error } = await client.storage.from('works-images').remove(paths);
+    if(error) console.error(error);
+  }
+
+  async function uploadImage(file){
+    const resized = await resizeImage(file);
+    const fileName = `${Date.now()}-${Math.random().toString(36).slice(2)}.jpg`;
+    const { error } = await client.storage.from('works-images').upload(fileName, resized, { contentType: 'image/jpeg' });
+    if(error) throw error;
+    return client.storage.from('works-images').getPublicUrl(fileName).data.publicUrl;
+  }
+
+  async function loadAdminWorks(){
+    let res = await client
+      .from('works')
+      .select('*')
+      .order('sort_order', { ascending: true, nullsFirst: false })
+      .order('created_at', { ascending: false });
+    hasSortOrder = !res.error;
+    if(res.error){
+      res = await client.from('works').select('*').order('created_at', { ascending: false });
+    }
+    if(res.error){
+      console.error(res.error);
+      worksList.innerHTML = '';
+      showMsg(worksMsg, 'Töid ei õnnestunud laadida: ' + res.error.message, 'err');
+      return;
+    }
+    adminWorks = res.data || [];
+    renderAdminWorks();
+  }
+
+  function renderAdminWorks(){
+    if(adminWorks.length === 0){
+      worksList.innerHTML = '<li class="works-empty">Töid pole veel lisatud.</li>';
+      return;
+    }
+    worksList.innerHTML = adminWorks.map(w => {
+      const imgs = imagesOf(w);
+      const count = imgs.length === 1 ? '1 pilt' : imgs.length + ' pilti';
+      return `
+        <li class="work-row fade-in" data-id="${esc(String(w.id))}">
+          <span class="drag" title="Lohista järjekorra muutmiseks" aria-hidden="true">⠿</span>
+          ${imgs[0] ? `<img class="thumb" src="${esc(imgs[0])}" alt="">` : '<span class="thumb"></span>'}
+          <div class="info"><b>${esc(w.title)}</b><small>${count}</small></div>
+          <div class="actions">
+            <button type="button" class="mini ghost" data-edit>Muuda</button>
+            <button type="button" class="mini danger" data-delete>Kustuta</button>
+          </div>
+        </li>`;
+    }).join('');
+  }
+
+  function workById(id){
+    return adminWorks.find(w => String(w.id) === String(id));
+  }
+
+  worksList.addEventListener('click', (e) => {
+    const row = e.target.closest('.work-row');
+    if(!row) return;
+    const work = workById(row.dataset.id);
+    if(!work) return;
+    if(e.target.closest('[data-edit]')) openEdit(work);
+    if(e.target.closest('[data-delete]')) openConfirm(work);
+  });
+
+  let drag = null;
+
+  worksList.addEventListener('pointerdown', (e) => {
+    const handle = e.target.closest('.drag');
+    if(!handle || adminWorks.length < 2) return;
+    e.preventDefault();
+    const row = handle.closest('.work-row');
+    handle.setPointerCapture(e.pointerId);
+    row.classList.add('dragging');
+    drag = { row, handle, startOrder: [...worksList.children].map(li => li.dataset.id).join(',') };
+  });
+
+  worksList.addEventListener('pointermove', (e) => {
+    if(!drag) return;
+    const y = e.clientY;
+    const rows = [...worksList.querySelectorAll('.work-row:not(.dragging)')];
+    let before = null;
+    for(const r of rows){
+      const box = r.getBoundingClientRect();
+      if(y < box.top + box.height / 2){ before = r; break; }
+    }
+    if(before){
+      if(drag.row.nextElementSibling !== before) worksList.insertBefore(drag.row, before);
+    } else if(worksList.lastElementChild !== drag.row){
+      worksList.appendChild(drag.row);
+    }
+    if(y < 60) window.scrollBy(0, -12);
+    else if(y > window.innerHeight - 60) window.scrollBy(0, 12);
+  });
+
+  async function endDrag(){
+    if(!drag) return;
+    const { row, startOrder } = drag;
+    drag = null;
+    row.classList.remove('dragging');
+    const ids = [...worksList.querySelectorAll('.work-row')].map(li => li.dataset.id);
+    if(ids.join(',') === startOrder) return;
+    await saveOrder(ids);
+  }
+  worksList.addEventListener('pointerup', endDrag);
+  worksList.addEventListener('pointercancel', endDrag);
+
+  async function saveOrder(ids){
+    worksMsg.className = 'msg';
+    if(!hasSortOrder){
+      showMsg(worksMsg, 'Järjekorra salvestamiseks käivita enne Supabase\'i SQL Editoris fail supabase-works-edit.sql.', 'err');
+      renderAdminWorks();
+      return;
+    }
+    worksList.classList.add('saving');
+    try{
+      const jobs = [];
+      ids.forEach((id, i) => {
+        const work = workById(id);
+        if(work && work.sort_order !== i + 1){
+          jobs.push(
+            client.from('works').update({ sort_order: i + 1 }).eq('id', work.id).select('id')
+              .then(({ data, error }) => {
+                if(error) throw error;
+                if(!data || data.length === 0) throw new Error(PERM_MSG);
+                work.sort_order = i + 1;
+              })
+          );
+        }
+      });
+      await Promise.all(jobs);
+      adminWorks.sort((a, b) => ids.indexOf(String(a.id)) - ids.indexOf(String(b.id)));
+      showMsg(worksMsg, 'Järjekord salvestatud.', 'ok');
+      setTimeout(() => { if(worksMsg.classList.contains('ok')) worksMsg.className = 'msg'; }, 2500);
+    } catch(err){
+      console.error(err);
+      showMsg(worksMsg, err.message === PERM_MSG ? PERM_MSG : 'Järjekorda ei õnnestunud salvestada: ' + err.message, 'err');
+      await loadAdminWorks();
+    } finally {
+      worksList.classList.remove('saving');
+    }
+  }
+
+  let openModalEl = null;
+
+  function openModal(modal){
+    openModalEl = modal;
+    modal.classList.add('open');
+    document.body.classList.add('tt-modal-open');
+    requestAnimationFrame(() => modal.classList.add('show'));
+  }
+
+  function closeModal(modal){
+    modal.classList.remove('show');
+    document.body.classList.remove('tt-modal-open');
+    setTimeout(() => modal.classList.remove('open'), 200);
+    if(openModalEl === modal) openModalEl = null;
+  }
+
+  document.querySelectorAll('.modal').forEach(modal => {
+    modal.addEventListener('click', (e) => {
+      if(e.target === modal && !modal.dataset.busy) closeModal(modal);
+    });
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if(e.key === 'Escape' && openModalEl && !openModalEl.dataset.busy) closeModal(openModalEl);
+  });
+
+  const editModal = document.getElementById('edit-modal');
+  const editForm = document.getElementById('edit-form');
+  const editTitle = document.getElementById('edit-title');
+  const editDescription = document.getElementById('edit-description');
+  const editPhotos = document.getElementById('edit-photos');
+  const editAdd = document.getElementById('edit-add');
+  const editSave = document.getElementById('edit-save');
+  const editMsg = document.getElementById('edit-msg');
+  let editWork = null;
+  let editItems = [];
+
+  function renderEditPhotos(){
+    editPhotos.innerHTML = editItems.map((item, i) => `
+      <div class="photo${i === 0 ? ' cover' : ''}" data-i="${i}" title="${i === 0 ? 'Kaanepilt' : 'Tee kaanepildiks'}">
+        <img src="${esc(item.url || item.preview)}" alt="">
+        ${item.file ? '<span class="new">Uus</span>' : ''}
+        ${i === 0 ? '<span class="badge">Kaanepilt</span>' : ''}
+        <button type="button" class="remove" data-remove aria-label="Eemalda pilt">✕</button>
+      </div>`).join('');
+  }
+
+  editPhotos.addEventListener('click', (e) => {
+    const photo = e.target.closest('.photo');
+    if(!photo) return;
+    const i = parseInt(photo.dataset.i, 10);
+    if(e.target.closest('[data-remove]')){
+      const [removed] = editItems.splice(i, 1);
+      if(removed.preview) URL.revokeObjectURL(removed.preview);
+    } else if(i > 0){
+      const [picked] = editItems.splice(i, 1);
+      editItems.unshift(picked);
+    }
+    renderEditPhotos();
+  });
+
+  editAdd.addEventListener('change', () => {
+    for(const file of editAdd.files){
+      editItems.push({ file, preview: URL.createObjectURL(file) });
+    }
+    editAdd.value = '';
+    renderEditPhotos();
+  });
+
+  function openEdit(work){
+    editWork = work;
+    editTitle.value = work.title || '';
+    editDescription.value = work.description || '';
+    editItems = imagesOf(work).map(url => ({ url }));
+    editMsg.className = 'msg';
+    renderEditPhotos();
+    openModal(editModal);
+    setTimeout(() => editTitle.focus(), 50);
+  }
+
+  function clearEditPreviews(){
+    editItems.forEach(item => { if(item.preview) URL.revokeObjectURL(item.preview); });
+  }
+
+  document.getElementById('edit-cancel').addEventListener('click', () => {
+    if(editModal.dataset.busy) return;
+    clearEditPreviews();
+    closeModal(editModal);
+  });
+
+  editForm.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    editMsg.className = 'msg';
+    if(editItems.length === 0){
+      showMsg(editMsg, 'Tööl peab olema vähemalt üks pilt.', 'err');
+      return;
+    }
+    editModal.dataset.busy = '1';
+    editSave.disabled = true;
+    const uploaded = [];
+    try{
+      const urls = [];
+      let n = 0;
+      const newCount = editItems.filter(i => i.file).length;
+      for(const item of editItems){
+        if(item.file){
+          n++;
+          editSave.textContent = `Laadin üles ${n}/${newCount}...`;
+          const url = await uploadImage(item.file);
+          uploaded.push(url);
+          urls.push(url);
+        } else {
+          urls.push(item.url);
+        }
+      }
+      editSave.textContent = 'Salvestan...';
+      const changes = {
+        title: editTitle.value.trim(),
+        description: editDescription.value.trim(),
+        image_url: urls[0],
+        image_urls: urls
+      };
+      const { data, error } = await client.from('works').update(changes).eq('id', editWork.id).select('id');
+      if(error) throw error;
+      if(!data || data.length === 0) throw new Error(PERM_MSG);
+
+      const dropped = imagesOf(editWork).filter(u => !urls.includes(u));
+      removeFiles(dropped);
+
+      Object.assign(editWork, changes);
+      clearEditPreviews();
+      renderAdminWorks();
+      delete editModal.dataset.busy;
+      closeModal(editModal);
+      showMsg(worksMsg, 'Muudatused salvestatud.', 'ok');
+      setTimeout(() => { if(worksMsg.classList.contains('ok')) worksMsg.className = 'msg'; }, 2500);
+    } catch(err){
+      console.error(err);
+      if(uploaded.length) removeFiles(uploaded);
+      showMsg(editMsg, err.message === PERM_MSG ? PERM_MSG : 'Midagi läks valesti: ' + err.message, 'err');
+    } finally {
+      delete editModal.dataset.busy;
+      editSave.disabled = false;
+      editSave.textContent = 'Salvesta';
+    }
+  });
+
+  const confirmModal = document.getElementById('confirm-modal');
+  const confirmText = document.getElementById('confirm-text');
+  const confirmYes = document.getElementById('confirm-yes');
+  const confirmMsg = document.getElementById('confirm-msg');
+  let confirmWork = null;
+
+  function openConfirm(work){
+    confirmWork = work;
+    confirmText.innerHTML = `„<b>${esc(work.title)}</b>“ kustutatakse lehelt koos piltidega. Seda ei saa tagasi võtta.`;
+    confirmMsg.className = 'msg';
+    openModal(confirmModal);
+    setTimeout(() => document.getElementById('confirm-no').focus(), 50);
+  }
+
+  document.getElementById('confirm-no').addEventListener('click', () => {
+    if(!confirmModal.dataset.busy) closeModal(confirmModal);
+  });
+
+  confirmYes.addEventListener('click', async () => {
+    confirmMsg.className = 'msg';
+    confirmModal.dataset.busy = '1';
+    confirmYes.disabled = true;
+    confirmYes.textContent = 'Kustutan...';
+    try{
+      const { data, error } = await client.from('works').delete().eq('id', confirmWork.id).select('id');
+      if(error) throw error;
+      if(!data || data.length === 0) throw new Error(PERM_MSG);
+      removeFiles(imagesOf(confirmWork));
+      adminWorks = adminWorks.filter(w => w !== confirmWork);
+      renderAdminWorks();
+      delete confirmModal.dataset.busy;
+      closeModal(confirmModal);
+      showMsg(worksMsg, 'Töö kustutatud.', 'ok');
+      setTimeout(() => { if(worksMsg.classList.contains('ok')) worksMsg.className = 'msg'; }, 2500);
+    } catch(err){
+      console.error(err);
+      showMsg(confirmMsg, err.message === PERM_MSG ? PERM_MSG : 'Midagi läks valesti: ' + err.message, 'err');
+    } finally {
+      delete confirmModal.dataset.busy;
+      confirmYes.disabled = false;
+      confirmYes.textContent = 'Kustuta';
+    }
+  });
+
 </script>
 <script src="transitions.js"></script>
 

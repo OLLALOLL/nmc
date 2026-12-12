@@ -113,6 +113,59 @@
   }
   .back-link:hover{ color:var(--ember-light); }
 
+  .carousel-track img{ cursor:zoom-in; }
+
+  .lightbox{
+    position:fixed; inset:0; z-index:200; display:none;
+    align-items:center; justify-content:center;
+    background:rgba(10,8,6,0.94);
+    opacity:0; transition:opacity .25s ease;
+    touch-action:pan-y;
+  }
+  .lightbox.open{ display:flex; }
+  .lightbox.show{ opacity:1; }
+  .lb-stage{
+    position:relative; width:100%; height:100%;
+    display:flex; align-items:center; justify-content:center;
+    padding:70px 70px 80px;
+  }
+  .lb-stage img{
+    max-width:100%; max-height:100%; object-fit:contain; display:block;
+    border-radius:3px; box-shadow:0 20px 60px rgba(0,0,0,0.6);
+    user-select:none; -webkit-user-drag:none;
+    transition:opacity .2s ease, transform .2s ease;
+  }
+  .lb-stage img.swap{ opacity:0; transform:scale(.98); }
+  .lb-btn{
+    position:absolute; display:flex; align-items:center; justify-content:center;
+    width:48px; height:48px; border-radius:50%;
+    background:rgba(243,234,217,0.08); border:1px solid rgba(243,234,217,0.18);
+    color:var(--cream); font-size:1.4rem; line-height:1; cursor:pointer;
+    transition:background .2s ease, border-color .2s ease, transform .2s ease;
+  }
+  .lb-btn:active{ transform:scale(.94); }
+  .lb-close{ top:16px; right:16px; }
+  .lb-prev{ left:16px; top:50%; margin-top:-24px; }
+  .lb-next{ right:16px; top:50%; margin-top:-24px; }
+  .lb-btn[hidden]{ display:none; }
+  .lb-info{
+    position:absolute; left:0; right:0; bottom:22px; text-align:center;
+    font-family:'Oswald', sans-serif; letter-spacing:0.08em; font-size:0.85rem; color:var(--muted);
+    padding:0 70px;
+  }
+  .lb-info b{ color:var(--cream); font-weight:500; text-transform:uppercase; margin-right:10px; }
+  @media (hover:hover) and (pointer:fine){
+    .lb-btn:hover{ background:rgba(232,89,12,0.25); border-color:var(--ember-light); }
+  }
+  @media (max-width:640px){
+    .lb-stage{ padding:64px 10px 76px; }
+    .lb-prev, .lb-next{ top:auto; bottom:14px; margin-top:0; width:44px; height:44px; }
+    .lb-prev{ left:14px; }
+    .lb-next{ right:14px; }
+    .lb-info{ bottom:26px; padding:0 70px; font-size:0.78rem; }
+  }
+  body.tt-lb-open{ overflow:hidden; }
+
   footer{ text-align:center; padding:36px 6vw; color:var(--muted); font-size:0.8rem; border-top:1px solid var(--line); position:relative; z-index:1; }
 </style>
 <link rel="stylesheet" href="transitions.css">
@@ -199,6 +252,16 @@
   <a href="index.html" class="back-link" data-i18n="back_link">← Tagasi avalehele</a>
 </main>
 
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-hidden="true">
+  <div class="lb-stage" id="lb-stage">
+    <img id="lb-img" alt="">
+  </div>
+  <button type="button" class="lb-btn lb-close" id="lb-close" data-i18n-aria="lb_close" aria-label="Sulge">✕</button>
+  <button type="button" class="lb-btn lb-prev" id="lb-prev" data-i18n-aria="lb_prev" aria-label="Eelmine pilt">‹</button>
+  <button type="button" class="lb-btn lb-next" id="lb-next" data-i18n-aria="lb_next" aria-label="Järgmine pilt">›</button>
+  <div class="lb-info" id="lb-info"></div>
+</div>
+
 <footer>© <span data-year></span> Turvalist Tuld OÜ. <span data-i18n="footer_rights">Kõik õigused kaitstud.</span></footer>
 
 <script src="i18n.js"></script>
@@ -247,6 +310,9 @@
     `;
   }
 
+  let works = [];
+  let lbPaused = false;
+
   function startCarousels(){
     document.querySelectorAll('.carousel[data-carousel]').forEach(carousel => {
       const count = parseInt(carousel.dataset.count, 10);
@@ -254,21 +320,147 @@
 
       const track = carousel.querySelector('.carousel-track');
       const dots = carousel.querySelectorAll('.carousel-dots span');
-      let current = 0;
+      carousel.dataset.current = '0';
 
       setInterval(() => {
-        current = (current + 1) % count;
-        track.style.transform = `translateX(-${current * 100}%)`;
-        dots.forEach((dot, i) => dot.classList.toggle('active', i === current));
+        if(lbPaused || carousel.matches(':hover')) return;
+        const next = (parseInt(carousel.dataset.current, 10) + 1) % count;
+        carousel.dataset.current = String(next);
+        track.style.transform = `translateX(-${next * 100}%)`;
+        dots.forEach((dot, i) => dot.classList.toggle('active', i === next));
       }, 5000);
     });
   }
 
-  async function loadWorks(){
-    const { data, error } = await client
+  const lightbox = document.getElementById('lightbox');
+  const lbImg = document.getElementById('lb-img');
+  const lbInfo = document.getElementById('lb-info');
+  const lbPrev = document.getElementById('lb-prev');
+  const lbNext = document.getElementById('lb-next');
+  const lbClose = document.getElementById('lb-close');
+  let lbImages = [];
+  let lbTitle = '';
+  let lbIndex = 0;
+  let lbLastFocus = null;
+
+  function lbRender(animate){
+    const show = () => {
+      lbImg.src = lbImages[lbIndex];
+      lbImg.alt = lbTitle;
+      lbImg.classList.remove('swap');
+    };
+    if(animate){
+      lbImg.classList.add('swap');
+      setTimeout(show, 150);
+    } else {
+      show();
+    }
+    const multi = lbImages.length > 1;
+    lbPrev.hidden = !multi;
+    lbNext.hidden = !multi;
+    lbInfo.innerHTML = `<b>${escapeHtml(lbTitle)}</b>${multi ? `${lbIndex + 1} / ${lbImages.length}` : ''}`;
+  }
+
+  function lbOpen(images, title, index){
+    lbImages = images;
+    lbTitle = title || '';
+    lbIndex = index || 0;
+    lbLastFocus = document.activeElement;
+    lbPaused = true;
+    lightbox.classList.add('open');
+    lightbox.setAttribute('aria-hidden', 'false');
+    document.body.classList.add('tt-lb-open');
+    lbRender(false);
+    requestAnimationFrame(() => lightbox.classList.add('show'));
+    lbClose.focus();
+  }
+
+  function lbHide(){
+    lightbox.classList.remove('show');
+    lightbox.setAttribute('aria-hidden', 'true');
+    document.body.classList.remove('tt-lb-open');
+    lbPaused = false;
+    setTimeout(() => {
+      lightbox.classList.remove('open');
+      lbImg.removeAttribute('src');
+    }, 250);
+    if(lbLastFocus) lbLastFocus.focus();
+  }
+
+  function lbStep(dir){
+    if(lbImages.length < 2) return;
+    lbIndex = (lbIndex + dir + lbImages.length) % lbImages.length;
+    lbRender(true);
+  }
+
+  lbPrev.addEventListener('click', () => lbStep(-1));
+  lbNext.addEventListener('click', () => lbStep(1));
+  lbClose.addEventListener('click', lbHide);
+  document.getElementById('lb-stage').addEventListener('click', (e) => {
+    if(e.target === e.currentTarget) lbHide();
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if(!lightbox.classList.contains('open')) return;
+    if(e.key === 'Escape') lbHide();
+    else if(e.key === 'ArrowLeft') lbStep(-1);
+    else if(e.key === 'ArrowRight') lbStep(1);
+  });
+
+  let touchX = null, touchY = null;
+  lightbox.addEventListener('touchstart', (e) => {
+    if(e.touches.length !== 1) return;
+    touchX = e.touches[0].clientX;
+    touchY = e.touches[0].clientY;
+  }, { passive:true });
+  lightbox.addEventListener('touchend', (e) => {
+    if(touchX === null) return;
+    const dx = e.changedTouches[0].clientX - touchX;
+    const dy = e.changedTouches[0].clientY - touchY;
+    touchX = null;
+    if(Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy)){
+      lbStep(dx < 0 ? 1 : -1);
+    } else if(dy > 90 && Math.abs(dy) > Math.abs(dx)){
+      lbHide();
+    }
+  });
+
+  content.addEventListener('click', (e) => {
+    const img = e.target.closest('.carousel-track img');
+    if(!img) return;
+    const card = img.closest('.work-card');
+    const work = works[parseInt(card.dataset.index, 10)];
+    if(!work) return;
+    const carousel = img.closest('.carousel');
+    const index = parseInt(carousel.dataset.current || '0', 10);
+    lbOpen(getImages(work), work.title, index);
+  });
+
+  function applyAria(){
+    document.querySelectorAll('[data-i18n-aria]').forEach(el => {
+      el.setAttribute('aria-label', window.TT_I18N.t(el.dataset.i18nAria));
+    });
+  }
+  document.addEventListener('tt-lang-changed', applyAria);
+  applyAria();
+
+  async function fetchWorks(){
+    let res = await client
       .from('works')
       .select('*')
+      .order('sort_order', { ascending: true, nullsFirst: false })
       .order('created_at', { ascending: false });
+    if(res.error){
+      res = await client
+        .from('works')
+        .select('*')
+        .order('created_at', { ascending: false });
+    }
+    return res;
+  }
+
+  async function loadWorks(){
+    const { data, error } = await fetchWorks();
 
     content.removeAttribute('aria-busy');
 
@@ -283,8 +475,10 @@
       return;
     }
 
+    works = data;
+
     content.innerHTML = `<div class="grid fade-in">${data.map((work, i) => `
-      <div class="work-card reveal">
+      <div class="work-card reveal" data-index="${i}">
         ${renderCarousel(getImages(work), work.title, i)}
         <div class="body">
           <h3>${escapeHtml(work.title)}</h3>

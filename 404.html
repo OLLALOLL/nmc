@@ -2,6 +2,7 @@
 <html lang="et">
 <head>
 <meta charset="UTF-8">
+<script>(function(){var b=document.createElement("base");b.href=location.pathname.indexOf("/nmc/")===0?"/nmc/":"/";document.head.appendChild(b);})();</script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Lehte ei leitud — Turvalist Tuld</title>
 <meta name="robots" content="noindex, nofollow">
@@ -22,7 +23,7 @@
   *{box-sizing:border-box; margin:0; padding:0;}
   html{ height:100%; }
   body{
-    height:100%;
+    min-height:100%;
     background:var(--bg);
     color:var(--cream);
     font-family:'Literata', serif;
@@ -91,6 +92,32 @@
     position:relative; z-index:1;
   }
   .btn:hover{ background:var(--ember-light); border-color:var(--ember-light); }
+
+  .more{
+    margin-top:46px; position:relative; z-index:1; width:100%; max-width:640px;
+  }
+  .more p{
+    font-family:'Oswald', sans-serif; font-size:0.72rem; letter-spacing:0.2em;
+    text-transform:uppercase; color:var(--muted); margin-bottom:16px;
+  }
+  .more-grid{
+    display:grid; grid-template-columns:repeat(2, 1fr); gap:12px;
+  }
+  .more-grid a b{ font-weight:500; }
+  .more-grid a{
+    display:flex; justify-content:space-between; align-items:center; gap:10px;
+    padding:16px 18px; background:var(--panel); border:1px solid var(--line); border-radius:4px;
+    font-family:'Oswald', sans-serif; font-size:0.85rem; letter-spacing:0.06em; text-transform:uppercase;
+    text-decoration:none; color:var(--cream); text-align:left;
+    transition:border-color .2s ease, color .2s ease, transform .2s ease;
+  }
+  .more-grid a span{ color:var(--ember-light); transition:transform .2s ease; }
+  .more-grid a:active{ transform:scale(.98); }
+  @media (hover:hover) and (pointer:fine){
+    .more-grid a:hover{ border-color:var(--ember-light); color:var(--ember-light); transform:translateY(-2px); }
+    .more-grid a:hover span{ transform:translateX(4px); }
+  }
+  @media (max-width:480px){ .more-grid{ grid-template-columns:1fr; } }
 </style>
 </head>
 <body>
@@ -105,10 +132,22 @@
 </svg>
 
 <div class="code">404</div>
-<h1 class="title">Seda lehte ei leitud</h1>
-<p class="lede">Otsitav leht on kas kustutatud, aadress on muutunud, või sisestati vale link.</p>
+<h1 class="title" data-i18n="nf_title">Seda lehte ei leitud</h1>
+<p class="lede" data-i18n="nf_lede">Otsitav leht on kas kustutatud, aadress on muutunud, või sisestati vale link.</p>
 
-<a href="index.html" class="btn">Tagasi avalehele</a>
+<a href="index.html" class="btn" data-i18n="nf_home">Tagasi avalehele</a>
+
+<div class="more">
+  <p data-i18n="nf_or">Või vaata siit:</p>
+  <div class="more-grid">
+    <a href="korstnapuhkimine.html"><b data-i18n="nav_korstnapuhkimine">Korstnapühkimine</b><span>→</span></a>
+    <a href="potsepatood.html"><b data-i18n="nav_potsepatood">Potsepatööd</b><span>→</span></a>
+    <a href="tehtud-tood.html"><b data-i18n="nav_tehtud_tood">Tehtud tööd</b><span>→</span></a>
+    <a href="index.html#kontakt"><b data-i18n="nav_kontakt">Kontakt</b><span>→</span></a>
+  </div>
+</div>
+
+<script src="i18n.js"></script>
 
 </body>
 </html>

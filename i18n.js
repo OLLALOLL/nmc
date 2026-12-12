@@ -51,6 +51,13 @@
       portfolio_title: "Tehtud tööd",
       loading_text: "Laen töid...",
       empty_text: "Töid pole veel lisatud.",
+      nf_title: "Seda lehte ei leitud",
+      nf_lede: "Otsitav leht on kas kustutatud, aadress on muutunud, või sisestati vale link.",
+      nf_home: "Tagasi avalehele",
+      nf_or: "Või vaata siit:",
+      lb_close: "Sulge",
+      lb_prev: "Eelmine pilt",
+      lb_next: "Järgmine pilt",
       error_text: "Töid ei õnnestunud laadida. Proovi hiljem uuesti."
     },
     en: {
@@ -104,6 +111,13 @@
       portfolio_title: "Our Work",
       loading_text: "Loading work...",
       empty_text: "No work has been added yet.",
+      nf_title: "Page not found",
+      nf_lede: "The page you are looking for was removed, moved, or the link is wrong.",
+      nf_home: "Back to home",
+      nf_or: "Or try one of these:",
+      lb_close: "Close",
+      lb_prev: "Previous photo",
+      lb_next: "Next photo",
       error_text: "Couldn't load the work. Please try again later."
     },
     ru: {
@@ -157,6 +171,13 @@
       portfolio_title: "Наши работы",
       loading_text: "Загружаем работы...",
       empty_text: "Работы пока не добавлены.",
+      nf_title: "Страница не найдена",
+      nf_lede: "Страница удалена, перемещена или ссылка указана неверно.",
+      nf_home: "На главную",
+      nf_or: "Или посмотрите здесь:",
+      lb_close: "Закрыть",
+      lb_prev: "Предыдущее фото",
+      lb_next: "Следующее фото",
       error_text: "Не удалось загрузить работы. Попробуйте позже."
     }
   };
