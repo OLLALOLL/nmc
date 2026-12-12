@@ -25,6 +25,13 @@
 
   window.addEventListener('hashchange', function(){ setTimeout(dropHash, 50); });
 
+  window.addEventListener('beforeunload', toTop);
+  window.addEventListener('pagehide', toTop);
+
+  document.addEventListener('DOMContentLoaded', function(){
+    if(!window.location.hash){ toTop(); }
+  });
+
   window.addEventListener('pageshow', function(e){
     if(e.persisted){
       toTop();
