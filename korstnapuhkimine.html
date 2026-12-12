@@ -122,8 +122,33 @@
   .btn.ghost:hover{ border-color:var(--ember-light); color:var(--ember-light); }
   .btn.small{ padding:12px 20px; font-size:0.75rem; }
 
-  .pricebox{ max-height:0; overflow:hidden; transition:max-height .5s ease; margin-top:26px; }
-  .pricebox.open{ max-height:600px; }
+  .pricebox{
+    display:grid; grid-template-rows:0fr;
+    transition:grid-template-rows .45s cubic-bezier(.4,0,.2,1);
+  }
+  .pricebox.open{ grid-template-rows:1fr; }
+  .pricebox-inner{ overflow:hidden; min-height:0; }
+  .pricebox-inner > .rows{ padding-top:26px; }
+  .pricebox .price-row{
+    opacity:0; transform:translateY(-6px);
+    transition:opacity .2s ease, transform .2s ease;
+  }
+  .pricebox.open .price-row{
+    opacity:1; transform:translateY(0);
+    transition:opacity .35s ease, transform .35s ease;
+    transition-delay:calc(var(--i, 0) * 55ms + 120ms);
+  }
+  #hinnakiri-toggle{ display:inline-flex; align-items:center; gap:10px; }
+  #hinnakiri-toggle .labels{ display:grid; }
+  #hinnakiri-toggle .labels span{ grid-area:1 / 1; text-align:center; transition:opacity .2s ease; }
+  #hinnakiri-toggle .label-open{ opacity:0; }
+  #hinnakiri-toggle[aria-expanded="true"] .label-open{ opacity:1; }
+  #hinnakiri-toggle[aria-expanded="true"] .label-closed{ opacity:0; }
+  #hinnakiri-toggle .chev{
+    width:9px; height:9px; border-right:2px solid currentColor; border-bottom:2px solid currentColor;
+    transform:translateY(-2px) rotate(45deg); transition:transform .35s ease;
+  }
+  #hinnakiri-toggle[aria-expanded="true"] .chev{ transform:translateY(2px) rotate(-135deg); }
   .price-row{ display:flex; align-items:baseline; gap:10px; padding:14px 0; border-bottom:1px dashed var(--line); }
   .price-row:last-child{ border-bottom:none; }
   .price-row .name{ font-family:'Literata', serif; color:var(--cream); font-size:1rem; }
@@ -140,7 +165,7 @@
 
   @media (prefers-reduced-motion: reduce){
     html{ scroll-behavior:auto; }
-    .pricebox{ transition:none; }
+    .pricebox, .pricebox .price-row, #hinnakiri-toggle .chev{ transition:none !important; }
   }
 
   @media print{
@@ -158,7 +183,10 @@
       padding:0 !important;
     }
     .panel::before{ display:none !important; }
-    .pricebox{ max-height:none !important; overflow:visible !important; margin-top:14px !important; }
+    .pricebox{ grid-template-rows:1fr !important; }
+    .pricebox-inner{ overflow:visible !important; }
+    .pricebox-inner > .rows{ padding-top:14px !important; }
+    .pricebox .price-row{ opacity:1 !important; transform:none !important; }
     .price-row{ border-bottom:1px solid #ccc !important; }
     .price-row .name, .price-row .amount{ color:#000 !important; }
     .price-row .fill{ border-bottom:1px dotted #999 !important; }
@@ -247,34 +275,38 @@
     <p style="color:var(--muted); font-size:0.95rem;" data-i18n="hinnakiri_hint">Vajuta nupule, et hinnakiri avada.</p>
 
     <div class="actions" style="margin-top:22px;">
-      <button class="btn small primary" type="button" id="hinnakiri-toggle" aria-expanded="false" aria-controls="hinnakiri-box" data-i18n="hinnakiri_toggle_closed">Hinnakiri</button>
+      <button class="btn small primary" type="button" id="hinnakiri-toggle" aria-expanded="false" aria-controls="hinnakiri-box"><span class="labels"><span class="label-closed" data-i18n="hinnakiri_toggle_closed">Hinnakiri</span><span class="label-open" data-i18n="hinnakiri_toggle_open" aria-hidden="true">Peida hinnakiri</span></span><span class="chev" aria-hidden="true"></span></button>
     </div>
 
-    <div class="pricebox" id="hinnakiri-box">
-      <div class="price-row">
-        <span class="name" data-i18n="service_1">Teenus 1</span>
-        <span class="fill"></span>
-        <span class="amount">x&nbsp;€</span>
-      </div>
-      <div class="price-row">
-        <span class="name" data-i18n="service_2">Teenus 2</span>
-        <span class="fill"></span>
-        <span class="amount">x&nbsp;€</span>
-      </div>
-      <div class="price-row">
-        <span class="name" data-i18n="service_3">Teenus 3</span>
-        <span class="fill"></span>
-        <span class="amount">x&nbsp;€</span>
-      </div>
-      <div class="price-row">
-        <span class="name" data-i18n="service_4">Teenus 4</span>
-        <span class="fill"></span>
-        <span class="amount">x&nbsp;€</span>
-      </div>
-      <div class="price-row">
-        <span class="name" data-i18n="service_5">Teenus 5</span>
-        <span class="fill"></span>
-        <span class="amount">x&nbsp;€</span>
+    <div class="pricebox" id="hinnakiri-box" aria-hidden="true">
+      <div class="pricebox-inner">
+        <div class="rows">
+            <div class="price-row" style="--i:0">
+              <span class="name" data-i18n="service_1">Teenus 1</span>
+              <span class="fill"></span>
+              <span class="amount">x&nbsp;€</span>
+            </div>
+            <div class="price-row" style="--i:1">
+              <span class="name" data-i18n="service_2">Teenus 2</span>
+              <span class="fill"></span>
+              <span class="amount">x&nbsp;€</span>
+            </div>
+            <div class="price-row" style="--i:2">
+              <span class="name" data-i18n="service_3">Teenus 3</span>
+              <span class="fill"></span>
+              <span class="amount">x&nbsp;€</span>
+            </div>
+            <div class="price-row" style="--i:3">
+              <span class="name" data-i18n="service_4">Teenus 4</span>
+              <span class="fill"></span>
+              <span class="amount">x&nbsp;€</span>
+            </div>
+            <div class="price-row" style="--i:4">
+              <span class="name" data-i18n="service_5">Teenus 5</span>
+              <span class="fill"></span>
+              <span class="amount">x&nbsp;€</span>
+            </div>
+        </div>
       </div>
     </div>
   </div>
@@ -290,9 +322,10 @@
   const box = document.getElementById('hinnakiri-box');
   toggleBtn.addEventListener('click', () => {
     const isOpen = box.classList.toggle('open');
-    toggleBtn.setAttribute('aria-expanded', isOpen);
-    toggleBtn.setAttribute('data-i18n', isOpen ? 'hinnakiri_toggle_open' : 'hinnakiri_toggle_closed');
-    toggleBtn.textContent = window.TT_I18N.t(isOpen ? 'hinnakiri_toggle_open' : 'hinnakiri_toggle_closed');
+    toggleBtn.setAttribute('aria-expanded', String(isOpen));
+    toggleBtn.querySelector('.label-closed').setAttribute('aria-hidden', String(isOpen));
+    toggleBtn.querySelector('.label-open').setAttribute('aria-hidden', String(!isOpen));
+    box.setAttribute('aria-hidden', String(!isOpen));
   });
 </script>
 <script src="transitions.js"></script>
