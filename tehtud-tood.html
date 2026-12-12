@@ -187,8 +187,13 @@
   <span class="eyebrow reveal" data-i18n="portfolio_eyebrow">Portfoolio</span>
   <h1 class="title reveal" data-i18n="portfolio_title">Tehtud tööd</h1>
 
-  <div id="content">
-    <p class="loading" data-i18n="loading_text">Laen töid...</p>
+  <div id="content" aria-busy="true">
+    <p class="sr-only" data-i18n="loading_text">Laen töid...</p>
+    <div class="grid" aria-hidden="true">
+        <div class="sk-card"><span class="skeleton sk-img"></span><div class="sk-body"><span class="skeleton sk-title"></span><span class="skeleton sk-line"></span><span class="skeleton sk-line short"></span></div></div>
+        <div class="sk-card"><span class="skeleton sk-img"></span><div class="sk-body"><span class="skeleton sk-title"></span><span class="skeleton sk-line"></span><span class="skeleton sk-line short"></span></div></div>
+        <div class="sk-card"><span class="skeleton sk-img"></span><div class="sk-body"><span class="skeleton sk-title"></span><span class="skeleton sk-line"></span><span class="skeleton sk-line short"></span></div></div>
+    </div>
   </div>
 
   <a href="index.html" class="back-link" data-i18n="back_link">← Tagasi avalehele</a>
@@ -265,6 +270,8 @@
       .select('*')
       .order('created_at', { ascending: false });
 
+    content.removeAttribute('aria-busy');
+
     if(error){
       content.innerHTML = `<p class="empty">${escapeHtml(window.TT_I18N.t('error_text'))}</p>`;
       console.error(error);
@@ -276,7 +283,7 @@
       return;
     }
 
-    content.innerHTML = `<div class="grid">${data.map((work, i) => `
+    content.innerHTML = `<div class="grid fade-in">${data.map((work, i) => `
       <div class="work-card reveal">
         ${renderCarousel(getImages(work), work.title, i)}
         <div class="body">

@@ -86,12 +86,10 @@
   a.back{ display:inline-block; margin-top:24px; color:var(--muted); font-family:'Oswald', sans-serif; font-size:0.78rem; text-transform:uppercase; letter-spacing:0.08em; text-decoration:none; }
   a.back:hover{ color:var(--ember-light); }
 
-  /* --- Sisselogimisvaade --- */
   #login-view{ display:none; align-items:center; justify-content:center; min-height:calc(100vh - 120px); }
   #login-view.show{ display:flex; }
   #login-view .card{ max-width:420px; width:100%; }
 
-  /* --- Halduspaneeli vaade --- */
   #dashboard-view{ display:none; }
   #dashboard-view.show{ display:block; }
   .dash-top{ display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:28px; gap:20px; flex-wrap:wrap; }
@@ -168,13 +166,13 @@
     <div class="stats-grid">
       <div class="stat-card reveal">
         <div class="stat-label">Korstnaid pühitud</div>
-        <div class="stat-number" id="korstnad-count">0</div>
-        <button type="button" class="plus-btn" data-counter="korstnad_count">+</button>
+        <div class="stat-number" id="korstnad-count"><span class="skeleton sk-num"></span></div>
+        <button type="button" class="plus-btn" data-counter="korstnad_count" disabled>+</button>
       </div>
       <div class="stat-card reveal d1">
         <div class="stat-label">Potsepatöid tehtud</div>
-        <div class="stat-number" id="potsepatood-count">0</div>
-        <button type="button" class="plus-btn" data-counter="potsepatood_count">+</button>
+        <div class="stat-number" id="potsepatood-count"><span class="skeleton sk-num"></span></div>
+        <button type="button" class="plus-btn" data-counter="potsepatood_count" disabled>+</button>
       </div>
     </div>
 
@@ -354,10 +352,15 @@
     const { data, error } = await client.from('stats').select('*').eq('id', 1).single();
     if(error){
       console.error(error);
+      korstnadCountEl.textContent = '–';
+      potsepatoodCountEl.textContent = '–';
       return;
     }
     korstnadCountEl.textContent = data.korstnad_count;
     potsepatoodCountEl.textContent = data.potsepatood_count;
+    korstnadCountEl.classList.add('fade-in');
+    potsepatoodCountEl.classList.add('fade-in');
+    document.querySelectorAll('.plus-btn').forEach(b => { b.disabled = false; });
   }
 
   document.querySelectorAll('.plus-btn').forEach(btn => {
