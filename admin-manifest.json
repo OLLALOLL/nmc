@@ -1,8 +1,8 @@
 {
   "name": "Turvalist Tuld — Admin",
   "short_name": "TT Admin",
-  "start_url": "/admin.html",
-  "scope": "/admin.html",
+  "start_url": "admin",
+  "scope": "admin",
   "display": "standalone",
   "background_color": "#17130f",
   "theme_color": "#e8590c",

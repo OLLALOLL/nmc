@@ -221,7 +221,7 @@
         <div class="msg" id="login-msg"></div>
       </form>
 
-      <a href="tehtud-tood.html" class="back">← Vaata tehtud töid</a>
+      <a href="tehtud-tood" class="back">← Vaata tehtud töid</a>
     </div>
   </div>
 
@@ -295,7 +295,7 @@
       <div class="msg" id="works-msg"></div>
     </div>
 
-    <a href="tehtud-tood.html" class="back">← Vaata tehtud töid</a>
+    <a href="tehtud-tood" class="back">← Vaata tehtud töid</a>
   </div>
 
 </div>
@@ -432,7 +432,7 @@
     forgotLink.textContent = 'Saadan...';
 
     const { error } = await client.auth.resetPasswordForEmail(email, {
-      redirectTo: window.location.origin + '/admin.html'
+      redirectTo: window.location.origin + window.location.pathname
     });
 
     forgotLink.disabled = false;

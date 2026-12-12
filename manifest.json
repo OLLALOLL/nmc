@@ -1,8 +1,8 @@
 {
   "name": "Turvalist Tuld — Korstnapühkimine ja potsepatööd",
   "short_name": "Turvalist Tuld",
-  "start_url": "/index.html",
-  "scope": "/",
+  "start_url": "./",
+  "scope": "./",
   "display": "standalone",
   "background_color": "#17130f",
   "theme_color": "#e8590c",

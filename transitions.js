@@ -1,6 +1,14 @@
 (function(){
   window.TT = window.TT || {};
 
+  (function(){
+    const path = window.location.pathname;
+    if(/\.html$/.test(path) && !/\/404\.html$/.test(path)){
+      const clean = path.replace(/index\.html$/, '').replace(/\.html$/, '');
+      history.replaceState(null, '', clean + window.location.search + window.location.hash);
+    }
+  })();
+
   if('scrollRestoration' in history){ history.scrollRestoration = 'manual'; }
 
   function toTop(){
@@ -12,7 +20,8 @@
   }
 
   function dropHash(){
-    if(window.location.hash){
+    const h = window.location.hash;
+    if(h && !/access_token|refresh_token|type=|error/.test(h)){
       history.replaceState(null, '', window.location.pathname + window.location.search);
     }
   }

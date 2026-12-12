@@ -6,17 +6,17 @@
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://turvalisttuld.ee/korstnapuhkimine.html</loc>
+    <loc>https://turvalisttuld.ee/korstnapuhkimine</loc>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://turvalisttuld.ee/potsepatood.html</loc>
+    <loc>https://turvalisttuld.ee/potsepatood</loc>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://turvalisttuld.ee/tehtud-tood.html</loc>
+    <loc>https://turvalisttuld.ee/tehtud-tood</loc>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
