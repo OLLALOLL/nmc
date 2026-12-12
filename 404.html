@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="et">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lehte ei leitud — Turvalist Tuld</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<meta name="theme-color" content="#e8590c">
+<link rel="stylesheet" href="fonts.css">
+<style>
+  :root{
+    --bg: #17130f;
+    --panel: #221c16;
+    --ember: #e8590c;
+    --ember-light: #ff8c42;
+    --clay: #a8462f;
+    --cream: #f3ead9;
+    --muted: #a89a89;
+    --line: #3a3128;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{ height:100%; }
+  body{
+    height:100%;
+    background:var(--bg);
+    color:var(--cream);
+    font-family:'Literata', serif;
+    line-height:1.6;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    padding:6vw;
+    overflow-x:hidden;
+  }
+  .grain{
+    position:fixed; inset:0; pointer-events:none; z-index:0;
+    background:
+      radial-gradient(circle at 20% 10%, rgba(232,89,12,0.08), transparent 45%),
+      radial-gradient(circle at 85% 80%, rgba(168,70,47,0.14), transparent 50%);
+  }
+  h1,h2,h3{
+    font-family:'Oswald', sans-serif;
+    text-transform:uppercase;
+    letter-spacing:0.02em;
+    font-weight:600;
+    line-height:1.05;
+  }
+  a{color:inherit;}
+  :focus-visible{ outline:2px solid var(--ember-light); outline-offset:3px; }
+
+  .flame-mark{ width:70px; height:auto; margin-bottom:28px; position:relative; z-index:1; }
+
+  .code{
+    font-family:'Oswald', sans-serif;
+    font-size:clamp(3.5rem, 12vw, 6rem);
+    font-weight:700;
+    color:var(--ember-light);
+    letter-spacing:0.04em;
+    position:relative; z-index:1;
+  }
+  h1.title{
+    font-size:clamp(1.4rem, 4vw, 2rem);
+    margin:10px 0 16px;
+    position:relative; z-index:1;
+  }
+  p.lede{
+    max-width:460px;
+    color:var(--muted);
+    font-size:1rem;
+    margin-bottom:34px;
+    position:relative; z-index:1;
+  }
+
+  .btn{
+    display:inline-block;
+    font-family:'Oswald', sans-serif;
+    font-size:0.85rem;
+    letter-spacing:0.08em;
+    text-transform:uppercase;
+    padding:14px 30px;
+    border-radius:2px;
+    border:1px solid var(--ember);
+    background:var(--ember);
+    color:#1a1006;
+    font-weight:600;
+    text-decoration:none;
+    transition:background .2s, border-color .2s;
+    position:relative; z-index:1;
+  }
+  .btn:hover{ background:var(--ember-light); border-color:var(--ember-light); }
+</style>
+</head>
+<body>
+
+<div class="grain"></div>
+
+<svg class="flame-mark" viewBox="0 0 120 140" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <path d="M60 4C60 4 30 40 30 70C30 96 46 116 60 116C74 116 90 96 90 70C90 40 60 4 60 4Z" fill="#221c16" stroke="#3a3128" stroke-width="1.5"/>
+  <path d="M60 22C56 34 42 52 42 72C42 90 50 102 60 102C70 102 78 90 78 72C78 56 68 42 63 32" fill="none" stroke="var(--clay)" stroke-width="1.2" opacity="0.6"/>
+  <path d="M60 6C60 6 68 22 68 34C68 42 64 47 59 47C54 47 50 42 51 35C52 27 60 6 60 6Z" fill="var(--ember)"/>
+  <path d="M60 16C60 16 64 26 63 33C62 38 59 40 57 39C55 38 55 34 56 30C57 25 60 16 60 16Z" fill="var(--ember-light)"/>
+</svg>
+
+<div class="code">404</div>
+<h1 class="title">Seda lehte ei leitud</h1>
+<p class="lede">Otsitav leht on kas kustutatud, aadress on muutunud, või sisestati vale link.</p>
+
+<a href="index.html" class="btn">Tagasi avalehele</a>
+
+</body>
+</html>

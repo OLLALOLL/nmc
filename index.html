@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="et">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Turvalist Tuld | Korstnapühkimine ja potsepatööd</title>
+<meta name="description" content="Turvalist Tuld pakub professionaalset korstnapühkimist ja potsepatöid. Turvaline kodu algab puhtast korstnast — helista +372 554 4993.">
+<link rel="canonical" href="https://turvalisttuld.ee/">
+<link rel="alternate" hreflang="et" href="https://turvalisttuld.ee/">
+<link rel="alternate" hreflang="en" href="https://turvalisttuld.ee/">
+<link rel="alternate" hreflang="ru" href="https://turvalisttuld.ee/">
+<link rel="alternate" hreflang="x-default" href="https://turvalisttuld.ee/">
+
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://turvalisttuld.ee/">
+<meta property="og:title" content="Turvalist Tuld — Korstnapühkimine ja potsepatööd">
+<meta property="og:description" content="Turvalist Tuld pakub professionaalset korstnapühkimist ja potsepatöid. Turvaline kodu algab puhtast korstnast.">
+<meta property="og:image" content="https://turvalisttuld.ee/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="et_EE">
+
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Turvalist Tuld — Korstnapühkimine ja potsepatööd">
+<meta name="twitter:description" content="Turvalist Tuld pakub professionaalset korstnapühkimist ja potsepatöid.">
+<meta name="twitter:image" content="https://turvalisttuld.ee/og-image.png">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#e8590c">
+<link rel="stylesheet" href="fonts.css">
+<noscript><style>body{opacity:1 !important;}</style></noscript>
+<style>
+  :root{
+    --bg: #17130f;
+    --bg2: #1f1a15;
+    --panel: #221c16;
+    --ember: #e8590c;
+    --ember-light: #ff8c42;
+    --clay: #a8462f;
+    --cream: #f3ead9;
+    --muted: #a89a89;
+    --line: #3a3128;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--bg);
+    color:var(--cream);
+    font-family:'Literata', serif;
+    line-height:1.6;
+    overflow-x:hidden;
+  }
+  h1,h2,h3, .display{
+    font-family:'Oswald', sans-serif;
+    text-transform:uppercase;
+    letter-spacing:0.02em;
+    font-weight:600;
+    line-height:1.05;
+  }
+  a{color:inherit;}
+  button{font-family:inherit; cursor:pointer;}
+  :focus-visible{
+    outline:2px solid var(--ember-light);
+    outline-offset:3px;
+  }
+
+  .grain{
+    position:fixed; inset:0; pointer-events:none; z-index:0;
+    background:
+      radial-gradient(circle at 20% 10%, rgba(232,89,12,0.08), transparent 45%),
+      radial-gradient(circle at 85% 80%, rgba(168,70,47,0.10), transparent 50%);
+  }
+
+  header{
+    position:fixed; top:0; left:0; right:0; z-index:70;
+    display:flex; justify-content:space-between; align-items:center;
+    padding:22px 6vw;
+    background:linear-gradient(to bottom, rgba(23,19,15,0.95), rgba(23,19,15,0));
+    backdrop-filter:blur(2px);
+  }
+  .brand{
+    font-family:'Oswald', sans-serif;
+    font-size:1.15rem;
+    letter-spacing:0.14em;
+    font-weight:700;
+    color:var(--cream);
+    text-decoration:none;
+  }
+  .brand span{color:var(--ember-light);}
+  nav.top-nav{display:flex; gap:28px;}
+  nav.top-nav a{
+    font-size:0.78rem;
+    letter-spacing:0.1em;
+    text-transform:uppercase;
+    font-family:'Oswald', sans-serif;
+    color:var(--muted);
+    text-decoration:none;
+    transition:color .2s;
+  }
+  nav.top-nav a:hover{color:var(--ember-light);}
+
+  .hero{
+    min-height:auto;
+    display:flex; flex-direction:column; align-items:center; justify-content:center;
+    text-align:center;
+    position:relative; z-index:1;
+    padding:150px 6vw 40px;
+  }
+  .flame-mark{ width:110px; height:auto; margin-bottom:24px; }
+  .hero h1{
+    font-size:clamp(2.1rem, 6vw, 4rem);
+    color:var(--cream);
+    max-width:16ch;
+  }
+  .hero h1 em{
+    font-style:normal;
+    color:var(--ember-light);
+  }
+  .hero p.lede{
+    font-family:'Literata', serif;
+    font-style:italic;
+    color:var(--muted);
+    font-size:1.15rem;
+    margin-top:20px;
+    max-width:38ch;
+  }
+
+  section{ position:relative; z-index:1; padding:110px 6vw; }
+  .section-head{ max-width:640px; margin:0 auto 64px; text-align:center; }
+  .eyebrow{
+    font-family:'Oswald', sans-serif; font-size:0.78rem; letter-spacing:0.24em;
+    text-transform:uppercase; color:var(--ember-light); margin-bottom:14px; display:block;
+  }
+  .section-head h2{ font-size:clamp(1.8rem, 4vw, 2.6rem); color:var(--cream); }
+
+  /* CHOICE CARDS */
+  .choices{ max-width:1180px; margin:0 auto; }
+  section.choices{ padding-top:20px; }
+  .choice-grid{
+    display:grid; grid-template-columns:1fr 1fr; gap:28px;
+  }
+  @media (max-width:860px){ .choice-grid{ grid-template-columns:1fr; } }
+
+  .choice-card{
+    background:var(--panel);
+    border:1px solid var(--line);
+    border-radius:4px;
+    padding:48px 38px;
+    display:flex; flex-direction:column;
+    position:relative;
+    overflow:hidden;
+    text-decoration:none;
+    color:inherit;
+    transition:transform .25s ease, border-color .25s ease;
+  }
+  .choice-card:hover{ transform:translateY(-4px); border-color:var(--ember-light); }
+  .choice-card::before{
+    content:"";
+    position:absolute; top:0; left:0; right:0; height:3px;
+  }
+  .choice-card.fire::before{ background:linear-gradient(90deg, var(--ember), var(--ember-light)); }
+  .choice-card.clay::before{ background:linear-gradient(90deg, var(--clay), #c96b4d); }
+
+  .choice-card .icon{ width:46px; height:46px; margin-bottom:22px; }
+  .choice-card h3{ font-size:1.6rem; color:var(--cream); margin-bottom:14px; }
+  .choice-card p{ color:var(--muted); font-size:1rem; margin-bottom:26px; }
+  .choice-card .go{
+    margin-top:auto;
+    font-family:'Oswald', sans-serif; font-size:0.78rem; letter-spacing:0.1em;
+    text-transform:uppercase; color:var(--ember-light);
+    display:flex; align-items:center; gap:8px;
+  }
+
+  /* CONTACT */
+  .contact-wrap{ max-width:640px; margin:0 auto; text-align:center; }
+  .contact-grid{ display:flex; gap:36px; justify-content:center; flex-wrap:wrap; margin-top:38px; }
+  .contact-item{ font-family:'Oswald', sans-serif; }
+  .contact-item .label{ font-size:0.72rem; letter-spacing:0.18em; text-transform:uppercase; color:var(--muted); display:block; margin-bottom:8px;}
+  .contact-item .value{ font-size:1.1rem; color:var(--cream); }
+  a.value{ text-decoration:none; display:inline-block; transition:color .2s; }
+  a.value:hover, a.value:focus-visible{ color:var(--ember-light); text-decoration:underline; }
+
+  footer{
+    text-align:center; padding:36px 6vw; color:var(--muted);
+    font-size:0.8rem; border-top:1px solid var(--line);
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    html{ scroll-behavior:auto; }
+  }
+</style>
+<link rel="stylesheet" href="transitions.css">
+<script defer src="https://cloud.umami.is/script.js" data-website-id="bf2b8395-804a-4e37-8d77-43a6162c8131"></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "HomeAndConstructionBusiness",
+  "name": "Turvalist Tuld OÜ",
+  "description": "Professionaalne korstnapühkimine ja potsepatööd Lääne-Virumaal.",
+  "url": "https://turvalisttuld.ee/",
+  "telephone": "+372 554 4993",
+  "email": "info@turvalisttuld.ee",
+  "image": "https://turvalisttuld.ee/og-image.png",
+  "logo": "https://turvalisttuld.ee/favicon.svg",
+  "areaServed": {
+    "@type": "AdministrativeArea",
+    "name": "Lääne-Virumaa"
+  },
+  "address": {
+    "@type": "PostalAddress",
+    "addressRegion": "Lääne-Virumaa",
+    "addressCountry": "EE"
+  },
+  "makesOffer": [
+    {
+      "@type": "Offer",
+      "itemOffered": {
+        "@type": "Service",
+        "name": "Korstnapühkimine",
+        "description": "Korstnapühkimine, lõõride puhastus, tõmbe kontroll ja aktide väljastamine."
+      }
+    },
+    {
+      "@type": "Offer",
+      "itemOffered": {
+        "@type": "Service",
+        "name": "Potsepatööd",
+        "description": "Ahjude ja kaminate ehitus, ladumine ning remont."
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body>
+
+<div class="grain"></div>
+
+<header>
+  <a href="index.html" class="brand">TURVALIST <span>TULD</span></a>
+  <div class="header-right">
+    <nav class="top-nav">
+      <a href="korstnapuhkimine.html" data-i18n="nav_korstnapuhkimine">Korstnapühkimine</a>
+      <a href="potsepatood.html" data-i18n="nav_potsepatood">Potsepatööd</a>
+      <a href="tehtud-tood.html" data-i18n="nav_tehtud_tood">Tehtud tööd</a>
+      <a href="#kontakt" data-i18n="nav_kontakt">Kontakt</a>
+    </nav>
+    <div class="lang-switch">
+      <button type="button" data-lang="et" aria-label="Eesti keel"><img src="flags/ee.svg" alt=""></button>
+      <button type="button" data-lang="en" aria-label="English"><img src="flags/gb.svg" alt=""></button>
+      <button type="button" data-lang="ru" aria-label="Русский язык"><img src="flags/ru.svg" alt=""></button>
+    </div>
+    <button class="nav-toggle" aria-label="Ava menüü" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+<div class="nav-backdrop"></div>
+
+<section class="hero">
+  <svg class="flame-mark reveal" viewBox="0 0 120 140" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <path d="M60 4C60 4 30 40 30 70C30 96 46 116 60 116C74 116 90 96 90 70C90 40 60 4 60 4Z" fill="#221c16" stroke="#3a3128" stroke-width="1.5"/>
+    <path d="M60 22C56 34 42 52 42 72C42 90 50 102 60 102C70 102 78 90 78 72C78 56 68 42 63 32" fill="none" stroke="var(--clay)" stroke-width="1.2" opacity="0.6"/>
+    <g stroke="#17130f" stroke-width="1.4">
+      <rect x="35" y="90" width="16" height="10" fill="var(--clay)"/>
+      <rect x="52" y="90" width="16" height="10" fill="#c96b4d"/>
+      <rect x="69" y="90" width="16" height="10" fill="var(--clay)"/>
+      <rect x="42" y="72" width="16" height="10" fill="#c96b4d"/>
+      <rect x="59" y="72" width="16" height="10" fill="var(--clay)"/>
+      <rect x="47" y="54" width="16" height="10" fill="var(--clay)"/>
+      <rect x="60" y="54" width="14" height="10" fill="#c96b4d"/>
+    </g>
+    <path d="M60 6C60 6 68 22 68 34C68 42 64 47 59 47C54 47 50 42 51 35C52 27 60 6 60 6Z" fill="var(--ember)"/>
+    <path d="M60 16C60 16 64 26 63 33C62 38 59 40 57 39C55 38 55 34 56 30C57 25 60 16 60 16Z" fill="var(--ember-light)"/>
+  </svg>
+
+  <h1 class="reveal d1" data-i18n="hero_title_html" data-i18n-html>Turvalist tuld.<br><em>Turvaline kodu.</em></h1>
+  <p class="lede reveal d2" data-i18n="hero_lede">Korstnapühkimine ja potsepatööd kindla käega — et ahi soojendaks maja, mitte ei ohustaks seda.</p>
+</section>
+
+<section class="choices">
+  <div class="section-head reveal">
+    <span class="eyebrow" data-i18n="choices_eyebrow">Vali teenus</span>
+    <h2 data-i18n="choices_heading">Kaks käsitööd, üks eesmärk</h2>
+  </div>
+
+  <div class="choice-grid">
+
+    <a href="korstnapuhkimine.html" class="choice-card fire reveal">
+      <svg class="icon" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+        <path d="M14 44V20h6v-6h4v6h6V8h4v12h0" stroke="var(--ember-light)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M14 26h20v18H14z" stroke="var(--ember-light)" stroke-width="2" stroke-linejoin="round"/>
+        <path d="M10 44h28" stroke="var(--ember-light)" stroke-width="2" stroke-linecap="round"/>
+      </svg>
+      <h3 data-i18n="card_chimney_title">Korstnapühkimine</h3>
+      <p data-i18n="card_chimney_desc">Puhas korsten on kõige lihtsam viis vältida tahmapõlengut ja süsinikmonooksiidi kodus.</p>
+      <span class="go" data-i18n="card_go">Vaata teenust →</span>
+    </a>
+
+    <a href="potsepatood.html" class="choice-card clay reveal d2">
+      <svg class="icon" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+        <rect x="10" y="10" width="10" height="10" stroke="#c96b4d" stroke-width="2"/>
+        <rect x="22" y="10" width="10" height="10" stroke="#c96b4d" stroke-width="2"/>
+        <rect x="10" y="22" width="10" height="10" stroke="#c96b4d" stroke-width="2"/>
+        <rect x="22" y="22" width="10" height="10" stroke="#c96b4d" stroke-width="2"/>
+        <path d="M8 40h28" stroke="#c96b4d" stroke-width="2" stroke-linecap="round"/>
+      </svg>
+      <h3 data-i18n="card_stove_title">Potsepatööd</h3>
+      <p data-i18n="card_stove_desc">Ahjude ja kaminate ehitus, ladumine ning remont — käsitöö, mis peab pidama aastakümneid.</p>
+      <span class="go" data-i18n="card_go">Vaata teenust →</span>
+    </a>
+
+  </div>
+</section>
+
+<section id="kontakt">
+  <div class="contact-wrap reveal">
+    <span class="eyebrow" data-i18n="contact_eyebrow">Võta ühendust</span>
+    <h2 data-i18n="contact_heading">Lepime kokku sobiva aja</h2>
+    <div class="contact-grid">
+      <div class="contact-item">
+        <span class="label" data-i18n="contact_phone_label">Telefon</span>
+        <a class="value" href="tel:+3725544993">+372 554 4993</a>
+      </div>
+      <div class="contact-item">
+        <span class="label" data-i18n="contact_email_label">E-post</span>
+        <a class="value" href="mailto:info@turvalisttuld.ee">info@turvalisttuld.ee</a>
+      </div>
+      <div class="contact-item">
+        <span class="label" data-i18n="contact_region_label">Piirkond</span>
+        <a class="value" href="https://www.google.com/maps/place/L%C3%A4%C3%A4ne-Virumaa" target="_blank" rel="noopener" data-i18n="contact_region_value">Lääne-Virumaa</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>© <span data-year></span> Turvalist Tuld OÜ. <span data-i18n="footer_rights">Kõik õigused kaitstud.</span></footer>
+
+<script src="i18n.js"></script>
+<script src="transitions.js"></script>
+
+</body>
+</html>

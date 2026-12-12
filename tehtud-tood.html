@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="et">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tehtud tööd — Turvalist Tuld</title>
+<meta name="description" content="Vaata meie tehtud korstnapühkimis- ja potsepatöid — pildid ja lühikirjeldused varasematest projektidest.">
+<link rel="canonical" href="https://turvalisttuld.ee/tehtud-tood.html">
+<link rel="alternate" hreflang="et" href="https://turvalisttuld.ee/tehtud-tood.html">
+<link rel="alternate" hreflang="en" href="https://turvalisttuld.ee/tehtud-tood.html">
+<link rel="alternate" hreflang="ru" href="https://turvalisttuld.ee/tehtud-tood.html">
+<link rel="alternate" hreflang="x-default" href="https://turvalisttuld.ee/tehtud-tood.html">
+
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://turvalisttuld.ee/tehtud-tood.html">
+<meta property="og:title" content="Tehtud tööd — Turvalist Tuld">
+<meta property="og:description" content="Vaata meie tehtud korstnapühkimis- ja potsepatöid — pildid ja lühikirjeldused varasematest projektidest.">
+<meta property="og:image" content="https://turvalisttuld.ee/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="et_EE">
+
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Tehtud tööd — Turvalist Tuld">
+<meta name="twitter:description" content="Vaata meie tehtud korstnapühkimis- ja potsepatöid.">
+<meta name="twitter:image" content="https://turvalisttuld.ee/og-image.png">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#e8590c">
+<link rel="stylesheet" href="fonts.css">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
+<noscript><style>body{opacity:1 !important;}</style></noscript>
+<style>
+  :root{
+    --bg: #17130f; --panel: #221c16; --ember: #e8590c; --ember-light: #ff8c42;
+    --clay: #a8462f; --cream: #f3ead9; --muted: #a89a89; --line: #3a3128;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--bg); color:var(--cream); font-family:'Literata', serif;
+    line-height:1.6; overflow-x:hidden;
+  }
+  h1,h2,h3{ font-family:'Oswald', sans-serif; text-transform:uppercase; letter-spacing:0.02em; font-weight:600; line-height:1.05; }
+  a{color:inherit;}
+  :focus-visible{ outline:2px solid var(--ember-light); outline-offset:3px; }
+
+  .grain{
+    position:fixed; inset:0; pointer-events:none; z-index:0;
+    background:
+      radial-gradient(circle at 20% 10%, rgba(232,89,12,0.08), transparent 45%),
+      radial-gradient(circle at 85% 80%, rgba(168,70,47,0.10), transparent 50%);
+  }
+
+  header{
+    position:fixed; top:0; left:0; right:0; z-index:70;
+    display:flex; justify-content:space-between; align-items:center;
+    padding:22px 6vw;
+    background:linear-gradient(to bottom, rgba(23,19,15,0.95), rgba(23,19,15,0));
+    backdrop-filter:blur(2px);
+  }
+  .brand{ font-family:'Oswald', sans-serif; font-size:1.15rem; letter-spacing:0.14em; font-weight:700; color:var(--cream); text-decoration:none; }
+  .brand span{color:var(--ember-light);}
+  nav.top-nav{display:flex; gap:28px;}
+  nav.top-nav a{
+    font-size:0.78rem; letter-spacing:0.1em; text-transform:uppercase;
+    font-family:'Oswald', sans-serif; color:var(--muted); text-decoration:none; transition:color .2s;
+  }
+  nav.top-nav a.active, nav.top-nav a:hover{color:var(--ember-light);}
+
+  main{ position:relative; z-index:1; padding:150px 6vw 100px; max-width:1180px; margin:0 auto; }
+  .eyebrow{
+    font-family:'Oswald', sans-serif; font-size:0.78rem; letter-spacing:0.24em;
+    text-transform:uppercase; color:var(--ember-light); margin-bottom:14px; display:block;
+  }
+  h1.title{ font-size:clamp(2.2rem, 6vw, 3.4rem); color:var(--cream); margin-bottom:50px; }
+
+  .grid{
+    display:grid; grid-template-columns:repeat(auto-fill, minmax(300px, 1fr)); gap:28px;
+  }
+  .work-card{
+    background:var(--panel); border:1px solid var(--line); border-radius:4px;
+    overflow:hidden; display:flex; flex-direction:column;
+  }
+  .carousel{
+    position:relative; width:100%; aspect-ratio:4/3; overflow:hidden; background:#0f0c09;
+  }
+  .carousel-track{
+    display:flex; height:100%;
+    transition:transform .8s cubic-bezier(.4,0,.2,1);
+  }
+  .carousel-track img{
+    width:100%; height:100%; object-fit:cover; display:block; flex:0 0 100%;
+  }
+  .carousel-dots{
+    position:absolute; bottom:10px; left:0; right:0;
+    display:flex; justify-content:center; gap:6px;
+  }
+  .carousel-dots span{
+    width:6px; height:6px; border-radius:50%; background:rgba(243,234,217,0.4);
+    transition:background .3s;
+  }
+  .carousel-dots span.active{ background:var(--ember-light); }
+  .work-card .body{ padding:22px 24px; }
+  .work-card h3{ font-size:1.1rem; color:var(--cream); margin-bottom:8px; }
+  .work-card p{ color:var(--muted); font-size:0.92rem; }
+
+  .empty, .loading{ color:var(--muted); font-style:italic; text-align:center; padding:60px 0; }
+
+  .back-link{
+    display:inline-block; margin-top:50px; font-family:'Oswald', sans-serif; font-size:0.78rem;
+    letter-spacing:0.08em; text-transform:uppercase; color:var(--muted); text-decoration:none;
+  }
+  .back-link:hover{ color:var(--ember-light); }
+
+  footer{ text-align:center; padding:36px 6vw; color:var(--muted); font-size:0.8rem; border-top:1px solid var(--line); position:relative; z-index:1; }
+</style>
+<link rel="stylesheet" href="transitions.css">
+<script defer src="https://cloud.umami.is/script.js" data-website-id="bf2b8395-804a-4e37-8d77-43a6162c8131"></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "HomeAndConstructionBusiness",
+  "name": "Turvalist Tuld OÜ",
+  "description": "Professionaalne korstnapühkimine ja potsepatööd Lääne-Virumaal.",
+  "url": "https://turvalisttuld.ee/",
+  "telephone": "+372 554 4993",
+  "email": "info@turvalisttuld.ee",
+  "image": "https://turvalisttuld.ee/og-image.png",
+  "logo": "https://turvalisttuld.ee/favicon.svg",
+  "areaServed": {
+    "@type": "AdministrativeArea",
+    "name": "Lääne-Virumaa"
+  },
+  "address": {
+    "@type": "PostalAddress",
+    "addressRegion": "Lääne-Virumaa",
+    "addressCountry": "EE"
+  },
+  "makesOffer": [
+    {
+      "@type": "Offer",
+      "itemOffered": {
+        "@type": "Service",
+        "name": "Korstnapühkimine",
+        "description": "Korstnapühkimine, lõõride puhastus, tõmbe kontroll ja aktide väljastamine."
+      }
+    },
+    {
+      "@type": "Offer",
+      "itemOffered": {
+        "@type": "Service",
+        "name": "Potsepatööd",
+        "description": "Ahjude ja kaminate ehitus, ladumine ning remont."
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body>
+
+<div class="grain"></div>
+
+<header>
+  <a href="index.html" class="brand">TURVALIST <span>TULD</span></a>
+  <div class="header-right">
+    <nav class="top-nav">
+      <a href="korstnapuhkimine.html" data-i18n="nav_korstnapuhkimine">Korstnapühkimine</a>
+      <a href="potsepatood.html" data-i18n="nav_potsepatood">Potsepatööd</a>
+      <a href="tehtud-tood.html" class="active" data-i18n="nav_tehtud_tood">Tehtud tööd</a>
+      <a href="index.html#kontakt" data-i18n="nav_kontakt">Kontakt</a>
+    </nav>
+    <div class="lang-switch">
+      <button type="button" data-lang="et" aria-label="Eesti keel"><img src="flags/ee.svg" alt=""></button>
+      <button type="button" data-lang="en" aria-label="English"><img src="flags/gb.svg" alt=""></button>
+      <button type="button" data-lang="ru" aria-label="Русский язык"><img src="flags/ru.svg" alt=""></button>
+    </div>
+    <button class="nav-toggle" aria-label="Ava menüü" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+<div class="nav-backdrop"></div>
+
+<main>
+  <span class="eyebrow reveal" data-i18n="portfolio_eyebrow">Portfoolio</span>
+  <h1 class="title reveal" data-i18n="portfolio_title">Tehtud tööd</h1>
+
+  <div id="content">
+    <p class="loading" data-i18n="loading_text">Laen töid...</p>
+  </div>
+
+  <a href="index.html" class="back-link" data-i18n="back_link">← Tagasi avalehele</a>
+</main>
+
+<footer>© <span data-year></span> Turvalist Tuld OÜ. <span data-i18n="footer_rights">Kõik õigused kaitstud.</span></footer>
+
+<script src="i18n.js"></script>
+<script src="transitions.js"></script>
+<script>
+  const SUPABASE_URL = "https://qtwpinifqukyessmdklk.supabase.co";
+  const SUPABASE_ANON_KEY = "sb_publishable_RTy8qW4-5GlvD1BURXhbiA_yK5BMQyQ";
+
+  const client = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+  const content = document.getElementById('content');
+
+  function escapeHtml(str){
+    const div = document.createElement('div');
+    div.textContent = str || '';
+    return div.innerHTML;
+  }
+
+  function getImages(work){
+    if(Array.isArray(work.image_urls) && work.image_urls.length > 0){
+      return work.image_urls;
+    }
+    return work.image_url ? [work.image_url] : [];
+  }
+
+  function renderCarousel(images, title, index){
+    if(images.length === 0){
+      return `<div class="carousel"></div>`;
+    }
+    const imgs = images.map(url =>
+      `<img src="${escapeHtml(url)}" alt="${escapeHtml(title)}" loading="lazy">`
+    ).join('');
+
+    if(images.length === 1){
+      return `<div class="carousel"><div class="carousel-track">${imgs}</div></div>`;
+    }
+
+    const dots = images.map((_, i) =>
+      `<span class="${i === 0 ? 'active' : ''}"></span>`
+    ).join('');
+
+    return `
+      <div class="carousel" data-carousel="${index}" data-count="${images.length}">
+        <div class="carousel-track">${imgs}</div>
+        <div class="carousel-dots">${dots}</div>
+      </div>
+    `;
+  }
+
+  function startCarousels(){
+    document.querySelectorAll('.carousel[data-carousel]').forEach(carousel => {
+      const count = parseInt(carousel.dataset.count, 10);
+      if(!count || count < 2) return;
+
+      const track = carousel.querySelector('.carousel-track');
+      const dots = carousel.querySelectorAll('.carousel-dots span');
+      let current = 0;
+
+      setInterval(() => {
+        current = (current + 1) % count;
+        track.style.transform = `translateX(-${current * 100}%)`;
+        dots.forEach((dot, i) => dot.classList.toggle('active', i === current));
+      }, 5000);
+    });
+  }
+
+  async function loadWorks(){
+    const { data, error } = await client
+      .from('works')
+      .select('*')
+      .order('created_at', { ascending: false });
+
+    if(error){
+      content.innerHTML = `<p class="empty">${escapeHtml(window.TT_I18N.t('error_text'))}</p>`;
+      console.error(error);
+      return;
+    }
+
+    if(!data || data.length === 0){
+      content.innerHTML = `<p class="empty">${escapeHtml(window.TT_I18N.t('empty_text'))}</p>`;
+      return;
+    }
+
+    content.innerHTML = `<div class="grid">${data.map((work, i) => `
+      <div class="work-card reveal">
+        ${renderCarousel(getImages(work), work.title, i)}
+        <div class="body">
+          <h3>${escapeHtml(work.title)}</h3>
+          <p>${escapeHtml(work.description)}</p>
+        </div>
+      </div>
+    `).join('')}</div>`;
+
+    startCarousels();
+    if(window.TT) window.TT.observeReveals(content);
+  }
+
+  loadWorks();
+</script>
+
+</body>
+</html>
