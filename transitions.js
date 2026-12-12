@@ -1,6 +1,38 @@
 (function(){
   window.TT = window.TT || {};
 
+  if('scrollRestoration' in history){ history.scrollRestoration = 'manual'; }
+
+  function toTop(){
+    const root = document.documentElement;
+    const prev = root.style.scrollBehavior;
+    root.style.scrollBehavior = 'auto';
+    window.scrollTo(0, 0);
+    root.style.scrollBehavior = prev;
+  }
+
+  function dropHash(){
+    if(window.location.hash){
+      history.replaceState(null, '', window.location.pathname + window.location.search);
+    }
+  }
+
+  if(!window.location.hash){ toTop(); }
+
+  window.addEventListener('load', function(){
+    if(window.location.hash){ setTimeout(dropHash, 50); } else { toTop(); }
+  });
+
+  window.addEventListener('hashchange', function(){ setTimeout(dropHash, 50); });
+
+  window.addEventListener('pageshow', function(e){
+    if(e.persisted){
+      toTop();
+      document.body.classList.remove('tt-leaving');
+      document.body.classList.add('tt-loaded');
+    }
+  });
+
   function onReady(){
     requestAnimationFrame(function(){
       document.body.classList.add('tt-loaded');
