@@ -19,7 +19,7 @@ jobs:
           SUPABASE_KEY: sb_publishable_RTy8qW4-5GlvD1BURXhbiA_yK5BMQyQ
         run: |
           for i in 1 2 3; do
-            if curl -fsS "$SUPABASE_URL/rest/v1/stats?select=id&limit=1" -H "apikey: $SUPABASE_KEY" -o /dev/null; then
+            if curl -fsS "$SUPABASE_URL/rest/v1/works?select=id&limit=1" -H "apikey: $SUPABASE_KEY" -o /dev/null; then
               echo "ok"
               exit 0
             fi

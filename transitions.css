@@ -165,7 +165,6 @@ body.tt-nav-open{ overflow:hidden; }
 .sk-line{ height:12px; margin-top:12px; }
 .sk-title{ height:18px; width:60%; }
 .sk-line.short{ width:45%; }
-.sk-num{ display:inline-block; width:64px; height:44px; vertical-align:middle; }
 .fade-in{ animation:tt-fade-in .35s ease both; }
 @keyframes tt-fade-in{
   from{ opacity:0; }
@@ -175,7 +174,7 @@ body.tt-nav-open{ overflow:hidden; }
 a, button{ -webkit-tap-highlight-color:transparent; }
 button:not(:disabled), [role="button"]{ cursor:pointer; }
 
-.btn, .card button, .stat-card .plus-btn, .back-link, a.back, .lang-switch button, .brand{
+.btn, .card button, .back-link, a.back, .lang-switch button, .brand{
   transition:transform .2s ease, box-shadow .2s ease, background .2s ease, border-color .2s ease, color .2s ease, opacity .2s ease;
 }
 .work-card, .choice-card{
@@ -184,16 +183,16 @@ button:not(:disabled), [role="button"]{ cursor:pointer; }
 .choice-card .go{ transition:gap .2s ease; }
 .work-card img{ transition:transform .5s ease; }
 
-.btn:active, .card button:not(:disabled):active, .stat-card .plus-btn:not(:disabled):active{
+.btn:active, .card button:not(:disabled):active{
   transform:scale(.97);
 }
 
 @media (hover:hover) and (pointer:fine){
-  .btn:hover, .card button:not(:disabled):hover, .stat-card .plus-btn:not(:disabled):hover{
+  .btn:hover, .card button:not(:disabled):hover{
     transform:translateY(-2px);
     box-shadow:0 10px 24px -10px rgba(232,89,12,0.6);
   }
-  .btn:active, .card button:not(:disabled):active, .stat-card .plus-btn:not(:disabled):active{
+  .btn:active, .card button:not(:disabled):active{
     transform:translateY(0) scale(.97);
     box-shadow:none;
   }
@@ -241,7 +240,7 @@ button:not(:disabled), [role="button"]{ cursor:pointer; }
 
 @media (prefers-reduced-motion: reduce){
   .skeleton::after{ animation:none; }
-  .btn, .card button, .stat-card .plus-btn, .work-card, .choice-card, .back-link, a.back, .lang-switch button, .work-card img{
+  .btn, .card button, .work-card, .choice-card, .back-link, a.back, .lang-switch button, .work-card img{
     transition:none !important; transform:none !important;
   }
 }
